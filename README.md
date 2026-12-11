@@ -18,7 +18,7 @@ Data analyst based in Tanta, Egypt. I build business intelligence out of messy d
 | [Global BMW Sales Analysis](https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand) | BMW global sales 2018-2025, cleaned and analysed for model and regional trends | Python, SQL Server, Excel |
 | [Spotify Listening Analysis](https://github.com/almdawyabrahym0-pixel/Spotify-application-data-analysis) | Artist and track performance across Spotify top-song and artist datasets | Python, SQL Server, Excel |
 | [FIFA World Cup 2026](https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis) | A four-page Power BI report on goals, defensive activity, discipline and player value | Power BI |
-| [Chocolate Sales Analysis](https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis) | Sales performance, geography and product profitability | Python, SQL Server |
+| [Chocolate Sales Analysis](https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis) | Sales performance, geography and product profitability | Excel, Power BI |
 
 ## Skills
 
