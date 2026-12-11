@@ -14,7 +14,7 @@ Data analyst based in Tanta, Egypt. I build business intelligence out of messy d
 | --- | --- | --- |
 | [School Performance and KPI Analysis](https://github.com/almdawyabrahym0-pixel/School-Performance-KPI-Analysis) | Student, teacher and assessment data across campuses, ending in an interactive Power BI dashboard | Python, SQL Server, Power BI |
 | [Social Pulse: Teen Mental Health](https://github.com/almdawyabrahym0-pixel/Social-Pulse-Teen-Mental-Health-Analytics) | How social media use relates to teen mental health, sleep and academic performance, on 1,200 records | Python, SQL Server, Power BI |
-| [AI Tools Market Analysis](https://github.com/almdawyabrahym0-pixel/AI-tools-market-analysis) | Pricing, ratings and traffic across the top 100 AI tools | Python, SQL Server, Excel |
+| [AI Tools Market Analysis](https://github.com/almdawyabrahym0-pixel/AI-tools-market-analysis) | Pricing, ratings and traffic across the top 500 AI tools | Python, SQL Server, Excel |
 | [Global BMW Sales Analysis](https://github.com/almdawyabrahym0-pixel/Data-analysis-for-the-BMW-brand) | BMW global sales 2018-2025, cleaned and analysed for model and regional trends | Python, SQL Server, Excel |
 | [Spotify Listening Analysis](https://github.com/almdawyabrahym0-pixel/Spotify-application-data-analysis) | Artist and track performance across Spotify top-song and artist datasets | Python, SQL Server, Excel |
 | [FIFA World Cup 2026](https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis) | A four-page Power BI report on goals, defensive activity, discipline and player value | Power BI |
@@ -26,4 +26,4 @@ Python (Pandas, NumPy) · SQL Server / T-SQL · Power BI (DAX, data modelling) �
 
 ## Elsewhere
 
-[Portfolio site](https://github.com/almdawyabrahym0-pixel/Portfolio) · [CV](https://github.com/almdawyabrahym0-pixel/Data-Analytics-CV) · [Certificates](https://github.com/almdawyabrahym0-pixel/My-Certificates) · [LinkedIn](https://linkedin.com/in/ibrahim-al-maadawi-400825404) · [almdawyabrahym0@gmail.com](mailto:almdawyabrahym0@gmail.com)
+[Portfolio site](https://almdawyabrahym0-pixel.github.io/Portfolio/) · [Portfolio repo](https://github.com/almdawyabrahym0-pixel/Portfolio) · [CV](https://github.com/almdawyabrahym0-pixel/Data-Analytics-CV) · [Certificates](https://github.com/almdawyabrahym0-pixel/My-Certificates) · [LinkedIn](https://linkedin.com/in/ibrahim-al-maadawi-400825404) · [almdawyabrahym0@gmail.com](mailto:almdawyabrahym0@gmail.com)
