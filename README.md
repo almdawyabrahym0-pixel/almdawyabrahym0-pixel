@@ -16,7 +16,6 @@
 </p>
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=almdawyabrahym0-pixel&show_icons=true&rank_icon=github&hide_border=true&border_radius=12&bg_color=0a0d14&title_color=e11d48&icon_color=e11d48&text_color=c9d1e0" alt="GitHub stats" />
   <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=almdawyabrahym0-pixel&layout=compact&langs_count=8&hide_border=true&border_radius=12&bg_color=0a0d14&title_color=e11d48&text_color=c9d1e0" alt="Top languages" />
 </p>
 
