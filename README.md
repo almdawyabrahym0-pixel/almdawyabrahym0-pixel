@@ -1,5 +1,3 @@
-**[Live dashboards → almdawyabrahym0-pixel.github.io/Portfolio](https://almdawyabrahym0-pixel.github.io/Portfolio/)**
-
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=1200&color=E11D48&center=true&vCenter=true&width=760&height=52&lines=Ibrahim+Al-Madawi" alt="Ibrahim Al-Madawi" />
 </p>
@@ -16,8 +14,18 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://almdawyabrahym0-pixel.github.io/Portfolio/">Six live, filterable dashboards → almdawyabrahym0-pixel.github.io/Portfolio</a></strong>
+</p>
+
+<p align="center">
   <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=almdawyabrahym0-pixel&layout=compact&langs_count=8&hide_border=true&border_radius=12&bg_color=0a0d14&title_color=e11d48&text_color=c9d1e0" alt="Top languages" />
 </p>
+
+## What I do
+
+- **End-to-end analysis**: raw data in, decision-ready dashboard out
+- **KPI and reporting design**: the metrics a team actually needs, defined once and tracked
+- **Exploratory analysis**: cleaning, statistical summaries, and the answer behind a specific business question
 
 ## Selected projects
 
@@ -33,12 +41,6 @@ Six of these run as live, filterable dashboards. Every one is built from a real 
 | [Chocolate Sales Analysis](https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis) | Product, market and channel performance across 200,000 chocolate orders | Excel · Power BI · Python | [Open](https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/) |
 | [FIFA World Cup 2026](https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis) | Goals, defensive activity, discipline and player value in a four-page Power BI report | Power BI | Report only |
 
-## What I do
-
-- **End-to-end analysis**: raw data in, decision-ready dashboard out
-- **KPI and reporting design**: the metrics a team actually needs, defined once and tracked
-- **Exploratory analysis**: cleaning, statistical summaries, and the answer behind a specific business question
-
 ## Toolkit
 
 <p>
@@ -51,6 +53,6 @@ Six of these run as live, filterable dashboards. Every one is built from a real 
   <img src="https://img.shields.io/badge/Git-121828?style=for-the-badge&logo=git&logoColor=e11d48" alt="Git" />
 </p>
 
-## Elsewhere
+## Contact
 
 [Portfolio site](https://almdawyabrahym0-pixel.github.io/Portfolio/) · [CV](https://github.com/almdawyabrahym0-pixel/Data-Analytics-CV) · [Certificates](https://github.com/almdawyabrahym0-pixel/My-Certificates) · [LinkedIn](https://linkedin.com/in/ibrahim-al-maadawi-400825404) · [almdawyabrahym0@gmail.com](mailto:almdawyabrahym0@gmail.com)
