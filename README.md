@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=1200&color=E11D48&center=true&vCenter=true&width=760&height=52&lines=Ibrahim+Al-Madawi" alt="Ibrahim Al-Madawi" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=1200&color=E11D48&center=true&vCenter=true&width=760&height=52&lines=Ibrahim+Al-Maadawi" alt="Ibrahim Al-Maadawi" />
 </p>
 
 <p align="center">
