@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/toolkit.png" alt="Toolkit: Python, Pandas, SQL Server, Power BI, Excel, Jupyter, Git" width="880" />
+  <img src="assets/toolkit.png" alt="Toolkit: Python, Pandas, SQL Server, Power BI, Excel, Jupyter, Git" width="700" />
 </p>
 
 ## What I do
