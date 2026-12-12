@@ -20,6 +20,19 @@ Data analyst based in Tanta, Egypt. I build business intelligence out of messy d
 | [FIFA World Cup 2026](https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis) | A four-page Power BI report on goals, defensive activity, discipline and player value | Power BI |
 | [Chocolate Sales Analysis](https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis) | Sales performance, geography and product profitability | Excel, Power BI |
 
+## Live dashboards
+
+Six interactive dashboards, one per project, each built from the data in its own repository and running straight in the browser:
+
+| Dashboard | What you can do in it |
+| --- | --- |
+| [School performance KPI](https://almdawyabrahym0-pixel.github.io/School-Performance-KPI-Analysis/) | Filter 13,485 assessments by campus, subject, assessment type and year |
+| [Social Pulse](https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/) | 1,200 teens' usage against sleep, stress and grades, by platform and gender |
+| [AI tools market](https://almdawyabrahym0-pixel.github.io/AI-tools-market-analysis/) | 500 tools by category, traffic, pricing model and API availability |
+| [BMW sales](https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/) | 3,072 monthly records, 2018-2025, by region, body type and model |
+| [Chocolate sales](https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/) | 199,563 orders across five countries, three channels and twelve products |
+| [Spotify listening](https://almdawyabrahym0-pixel.github.io/Spotify-application-data-analysis/) | The all-time top 100 next to the 2025 Wrapped top 50 |
+
 ## Skills
 
 Python (Pandas, NumPy) · SQL Server / T-SQL · Power BI (DAX, data modelling) · Excel (Power Query, PivotTables) · Tableau · Jupyter · Git
