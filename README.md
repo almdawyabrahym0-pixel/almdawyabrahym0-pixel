@@ -29,7 +29,7 @@
 
 ## Selected projects
 
-Six of these run as live, filterable dashboards. Every one is built from a real dataset that is committed in the repository next to the analysis.
+Eight projects, six of them live, filterable dashboards. Every one is built from a real dataset that is committed in the repository next to the analysis.
 
 | Project | What it answers | Stack | Live dashboard |
 | --- | --- | --- | --- |
@@ -40,6 +40,7 @@ Six of these run as live, filterable dashboards. Every one is built from a real 
 | [Spotify Listening Analysis](https://github.com/almdawyabrahym0-pixel/Spotify-application-data-analysis) | Genre, geography and audio profile of the all-time top 100 against the 2025 Wrapped top 50 | Python · SQL Server · Excel | [Open](https://almdawyabrahym0-pixel.github.io/Spotify-application-data-analysis/) |
 | [Chocolate Sales Analysis](https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis) | Product, market and channel performance across 200,000 chocolate orders | Excel · Power BI · Python | [Open](https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/) |
 | [FIFA World Cup 2026](https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis) | Goals, defensive activity, discipline and player value in a four-page Power BI report | Power BI | Report only |
+| [LinkedIn Job Market Analysis](https://github.com/almdawyabrahym0-pixel/LinkedIn-data-analysis) | 123,849 LinkedIn postings over 27 days: which industries and employers hire, which skills recur, and the 13.83% application-to-view rate | Python · SQL Server · Streamlit | Local app |
 
 ## Toolkit
 
@@ -55,4 +56,4 @@ Six of these run as live, filterable dashboards. Every one is built from a real 
 
 ## Contact
 
-[Portfolio site](https://almdawyabrahym0-pixel.github.io/Portfolio/) · [CV](https://github.com/almdawyabrahym0-pixel/Data-Analytics-CV) · [Certificates](https://github.com/almdawyabrahym0-pixel/My-Certificates) · [LinkedIn](https://linkedin.com/in/ibrahim-al-maadawi-400825404) · [almdawyabrahym0@gmail.com](mailto:almdawyabrahym0@gmail.com)
+[Portfolio site](https://almdawyabrahym0-pixel.github.io/Portfolio/) · [CV](https://almdawyabrahym0-pixel.github.io/Portfolio/Ibrahim_Al-Maadawi_CV.pdf) · [Certificates](https://github.com/almdawyabrahym0-pixel/My-Certificates) · [LinkedIn](https://linkedin.com/in/ibrahim-al-maadawi-400825404) · [almdawyabrahym0@gmail.com](mailto:almdawyabrahym0@gmail.com)
