@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://almdawyabrahym0-pixel.github.io/Portfolio/">Seven live, filterable dashboards → almdawyabrahym0-pixel.github.io/Portfolio</a></strong>
+  <strong><a href="https://almdawyabrahym0-pixel.github.io/Portfolio/">Eight live, filterable dashboards → almdawyabrahym0-pixel.github.io/Portfolio</a></strong>
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 
 ## Selected projects
 
-Eight projects, seven of them live, filterable dashboards. Every one is built from a real dataset that is committed in the repository next to the analysis.
+Eight projects, every one a live, filterable dashboard. Each is built from a real dataset that is committed in the repository next to the analysis.
 
 | Project | What it answers | Stack | Live dashboard |
 | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ Eight projects, seven of them live, filterable dashboards. Every one is built fr
 | [Spotify Listening Analysis](https://github.com/almdawyabrahym0-pixel/Spotify-application-data-analysis) | Genre, geography and audio profile of the all-time top 100 against the 2025 Wrapped top 50 | Python · SQL Server · Excel | [Open](https://almdawyabrahym0-pixel.github.io/Spotify-application-data-analysis/) |
 | [Chocolate Sales Analysis](https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis) | Product, market and channel performance across 200,000 chocolate orders | Excel · Power BI · Python | [Open](https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/) |
 | [FIFA World Cup 2026](https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis) | Goals, defensive activity, discipline and player value across 1,050 matches: a four-page Power BI report plus a filterable dashboard | Power BI · Python | [Open](https://almdawyabrahym0-pixel.github.io/world-cup-2026-data-analysis/) |
-| [LinkedIn Job Market Analysis](https://github.com/almdawyabrahym0-pixel/LinkedIn-data-analysis) | 123,849 LinkedIn postings over 27 days: which industries and employers hire, which skills recur, and the 13.83% application-to-view rate | Python · SQL Server · Streamlit | Local app |
+| [LinkedIn Job Market Analysis](https://github.com/almdawyabrahym0-pixel/LinkedIn-data-analysis) | 123,849 LinkedIn postings over 27 days: which industries and employers hire, which skills recur, and the 13.83% application-to-view rate | Python · SQL Server · Streamlit | [Open](https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/) |
 
 ## Toolkit
 
