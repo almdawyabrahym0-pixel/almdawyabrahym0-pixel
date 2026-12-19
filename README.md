@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://almdawyabrahym0-pixel.github.io/Portfolio/">Nine live, filterable dashboards → almdawyabrahym0-pixel.github.io/Portfolio</a></strong>
+  <strong><a href="https://almdawyabrahym0-pixel.github.io/Portfolio/">Ten live, filterable dashboards → almdawyabrahym0-pixel.github.io/Portfolio</a></strong>
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 
 ## Selected projects
 
-Nine projects, every one a live, filterable dashboard. Each is built from a real dataset that is committed in the repository next to the analysis.
+Ten projects, every one a live, filterable dashboard. Each is built from a real dataset that is committed in the repository next to the analysis.
 
 | Project | What it answers | Stack | Live dashboard |
 | --- | --- | --- | --- |
@@ -42,6 +42,7 @@ Nine projects, every one a live, filterable dashboard. Each is built from a real
 | [FIFA World Cup 2026](https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis) | Goals, defensive activity, discipline and player value across 1,050 matches: a four-page Power BI report plus a filterable dashboard | Power BI · Python | [Open](https://almdawyabrahym0-pixel.github.io/world-cup-2026-data-analysis/) |
 | [LinkedIn Job Market Analysis](https://github.com/almdawyabrahym0-pixel/LinkedIn-data-analysis) | 123,849 LinkedIn postings over 27 days: which industries and employers hire, which skills recur, and the 13.83% application-to-view rate | Python · SQL Server · Streamlit | [Open](https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/) |
 | [B.Laban Business Intelligence](https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis) | A full year of dessert-chain sales: 80,830 lines on 40,000 orders across 30 branches, a six-page Power BI project with 80 DAX measures, and the margin story behind 55.7% | Python · SQL Server · Power BI · Streamlit | [Open](https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/) |
+| [Olist Marketplace Analytics](https://github.com/almdawyabrahym0-pixel/olist-advanced-analytics) | 99,441 marketplace orders on 96,096 customers and 3,095 sellers: what sells, who returns, and why 8.11% of deliveries arrive late, modelled in dbt on DuckDB | Python · dbt · DuckDB · Plotly | [Open](https://almdawyabrahym0-pixel.github.io/olist-advanced-analytics/) |
 
 ## Toolkit
 
