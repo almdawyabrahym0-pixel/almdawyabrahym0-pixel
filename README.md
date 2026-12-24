@@ -56,6 +56,23 @@ Ten projects, every one a live, filterable dashboard. Each is built from a real 
   <img src="https://img.shields.io/badge/Git-121828?style=for-the-badge&logo=git&logoColor=e11d48" alt="Git" />
 </p>
 
+## GitHub Analytics
+
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=almdawyabrahym0-pixel&theme=radical" alt="Contribution graph and GitHub summary" width="700" />
+</p>
+
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=almdawyabrahym0-pixel&theme=radical" alt="GitHub stats: stars, commits, pull requests, issues" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=almdawyabrahym0-pixel&theme=radical" alt="Top languages by commit" />
+</p>
+
+> Every point on that curve is a change shipped to a public repository: a cleaning script, a SQL model, or the dashboard itself.
+
+<p align="center">
+  Open to data analyst roles and freelance BI work. <a href="https://almdawyabrahym0-pixel.github.io/Portfolio/">Portfolio</a> · <a href="mailto:almdawyabrahym0@gmail.com">Email</a>
+</p>
+
 ## Contact
 
 [Portfolio site](https://almdawyabrahym0-pixel.github.io/Portfolio/) · [CV](https://almdawyabrahym0-pixel.github.io/Portfolio/Ibrahim_Al-Maadawi_CV.pdf) · [Certificates](https://github.com/almdawyabrahym0-pixel/My-Certificates) · [LinkedIn](https://linkedin.com/in/ibrahim-al-maadawi-400825404) · [almdawyabrahym0@gmail.com](mailto:almdawyabrahym0@gmail.com)
