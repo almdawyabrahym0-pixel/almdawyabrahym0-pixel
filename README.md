@@ -18,6 +18,10 @@
 </p>
 
 <p align="center">
+  <strong>DA.HEMA Intelligence</strong> - decision intelligence you run yourself: import operational data, forecast with a measured error, plan purchases under real constraints, and record which named person approved each decision. FastAPI, PostgreSQL, self-hosted. <a href="https://dahema-intelligence-production.up.railway.app/">Live demo</a> · <a href="https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE">Code</a>
+</p>
+
+<p align="center">
   <img src="assets/toolkit.png" alt="Toolkit: Python, Pandas, SQL Server, Power BI, Excel, Jupyter, Git" width="700" />
 </p>
 
