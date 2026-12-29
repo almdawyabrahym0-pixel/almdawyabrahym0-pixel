@@ -33,10 +33,11 @@
 
 ## Selected projects
 
-Ten projects, every one a live, filterable dashboard. Each is built from a real dataset that is committed in the repository next to the analysis.
+Eleven projects. Ten are live, filterable dashboards; the eleventh is DA.HEMA Intelligence, the platform described above. Each is built from a real dataset or a real codebase that is committed in the repository next to the work.
 
 | Project | What it answers | Stack | Live dashboard |
 | --- | --- | --- | --- |
+| [DA.HEMA Intelligence](https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE) | Small teams' daily decisions out of spreadsheets: what to reorder, how much, which number to trust, and who approved it - a self-hosted platform with data import and a quality report, forecasting scored on months it never saw, purchase planning under budget and storage limits, and decisions a named person approves | Python · FastAPI · SQLAlchemy · PostgreSQL | [Open](https://dahema-intelligence-production.up.railway.app/) |
 | [School Performance and KPI Analysis](https://github.com/almdawyabrahym0-pixel/School-Performance-KPI-Analysis) | Campus, department and assessment-type performance across 13,485 assessment records | Python · SQL Server · Excel | [Open](https://almdawyabrahym0-pixel.github.io/School-Performance-KPI-Analysis/) |
 | [Social Pulse: Teen Mental Health](https://github.com/almdawyabrahym0-pixel/Social-Pulse-Teen-Mental-Health-Analytics) | Social media use, sleep, stress and grades compared across 1,200 teens | Python · SQL Server · Power BI | [Open](https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/) |
 | [AI Tools Market Analysis](https://github.com/almdawyabrahym0-pixel/AI-tools-market-analysis) | Pricing, ratings, API access and traffic across the top 500 AI tools of 2026 | Python · SQL Server · Excel | [Open](https://almdawyabrahym0-pixel.github.io/AI-tools-market-analysis/) |
