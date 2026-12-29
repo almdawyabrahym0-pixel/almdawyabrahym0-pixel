@@ -3,7 +3,11 @@
 </p>
 
 <p align="center">
-  Data analyst in Tanta, Egypt, and Coordinator and CMO at LearnEra. I take raw data, clean it in Python, model it in SQL Server, and ship it as a dashboard someone can actually filter.
+  Data analyst in Tanta, Egypt. I take raw data, clean it in Python, model it in SQL Server, and ship it as a dashboard someone can actually filter.
+</p>
+
+<p align="center">
+  <strong>Coordinator &amp; CMO — LearnEra</strong> · free Excel-for-data-analysis courses for students and graduates
 </p>
 
 <p align="center">
