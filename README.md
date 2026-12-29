@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://almdawyabrahym0-pixel.github.io/Portfolio/">Ten live, filterable dashboards → almdawyabrahym0-pixel.github.io/Portfolio</a></strong>
+  <strong><a href="https://almdawyabrahym0-pixel.github.io/Portfolio/">Ten live, filterable dashboards and one live product → almdawyabrahym0-pixel.github.io/Portfolio</a></strong>
 </p>
 
 <p align="center">
