@@ -1,4 +1,6 @@
-<h1 align="center">Ibrahim Al-Maadawi</h1>
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=1200&color=E11D48&center=true&vCenter=true&width=760&height=52&lines=Ibrahim+Al-Maadawi" alt="Ibrahim Al-Maadawi" />
+</p>
 
 <p align="center">
   Data analyst in Tanta, Egypt. I take raw data, clean it in Python, model it in SQL Server, and ship it as a dashboard someone can actually filter.
@@ -62,6 +64,19 @@ Eleven projects. Ten are live, filterable dashboards; the eleventh is DA.HEMA In
   <img src="https://img.shields.io/badge/Jupyter-121828?style=for-the-badge&logo=jupyter&logoColor=e11d48" alt="Jupyter" />
   <img src="https://img.shields.io/badge/Git-121828?style=for-the-badge&logo=git&logoColor=e11d48" alt="Git" />
 </p>
+
+## GitHub Analytics
+
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=almdawyabrahym0-pixel&theme=radical" alt="Contribution graph and GitHub summary" width="700" />
+</p>
+
+<p align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=almdawyabrahym0-pixel&theme=radical" alt="GitHub stats: stars, commits, pull requests, issues" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=almdawyabrahym0-pixel&theme=radical" alt="Top languages by commit" />
+</p>
+
+> Every point on that curve is a change shipped to a public repository: a cleaning script, a SQL model, or the dashboard itself.
 
 <p align="center">
   Open to data analyst roles and freelance BI work. <a href="https://almdawyabrahym0-pixel.github.io/Portfolio/">Portfolio</a> · <a href="mailto:almdawyabrahym0@gmail.com">Email</a>
