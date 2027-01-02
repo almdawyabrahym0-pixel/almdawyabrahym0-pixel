@@ -465,6 +465,7 @@ def portrait(d):
 
     cols = 78
     rows = max(8, round(cols * (h / w) * (10 / 12)))
+    art = art.filter(ImageFilter.MedianFilter(3))
     small = art.resize((cols, rows), Image.LANCZOS)
     px = list(small.getdata())
 
@@ -487,7 +488,7 @@ def portrait(d):
             spans.append((runv, run))
         line = ""
         for lv, text in spans:
-            op = round(0.16 + 0.84 * lv, 2)
+            op = round(0.22 + 0.78 * lv, 2)
             line += f'<tspan x="{x}" fill-opacity="{op}">{text}</tspan>'
             x += cw * len(text)
         body.append(f'  <text y="{py0 + r*ch}" class="glyph" xml:space="preserve">{line}</text>')
