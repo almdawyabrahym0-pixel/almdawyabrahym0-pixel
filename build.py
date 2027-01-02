@@ -8,7 +8,8 @@ the GitHub API and caches them in profile.stats.json, which is what the schedule
 workflow runs. Nothing here invents a number: every value is read from
 profile.data.json or from the GitHub API.
 """
-import json, os, sys, urllib.request, datetime
+import json
+import re, os, sys, urllib.request, datetime
 
 ACC, FG, MUT, DIM = "#e11d48", "#f8fafc", "#94a3b8", "#64748b"
 CARD, LINE = "#ffffff06", "#ffffff14"
@@ -154,7 +155,7 @@ def stats(d, refresh=False):
     if not refresh:
         return {}
     since = "2026-01-01T00:00:00Z"
-    per_repo, days, total = {}, set(), 0
+    per_repo, days, total, by_month = {}, set(), 0, {}
     for r in repos:
         page, cnt = 1, 0
         while page <= 4:
@@ -167,18 +168,18 @@ def stats(d, refresh=False):
             if not d2:
                 break
             for c in d2:
-                days.add(c["commit"]["author"]["date"][:10])
+                day = c["commit"]["author"]["date"][:10]
+                days.add(day)
+                by_month[day[:7]] = by_month.get(day[:7], 0) + 1
                 cnt += 1
             if len(d2) < 100:
                 break
             page += 1
         per_repo[r] = cnt
         total += cnt
-    by_month = {}
-    for day in days:
-        by_month[day[:7]] = by_month.get(day[:7], 0)
     out = {"since": "2026-01-01", "total": total, "repos": len(repos),
            "active_days": len(days), "per_repo": per_repo,
+           "by_month": by_month,
            "built_on": datetime.date.today().isoformat()}
     json.dump(out, open(path, "w"), indent=2, sort_keys=True)
     return out
@@ -278,11 +279,37 @@ def treemap(d):
           f'the unit differs by dataset, so read the numbers, not the widths alone</text>\n')
     write("data-treemap.svg", s + "</svg>\n")
 
+MONTHS = ["", "January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
+
+def sync_readme(st):
+    """Keep the prose and the alt text on the generated numbers, so neither can drift."""
+    if not st or not st.get("by_month"):
+        return
+    path = os.path.join(ROOT, "README.md")
+    s = open(path).read()
+    m, n = max(st["by_month"].items(), key=lambda kv: kv[1])
+    label = f"{MONTHS[int(m[5:7])]} {m[:4]}"
+    d = datetime.date.fromisoformat(st["built_on"])
+    long_date = f"{d.day} {MONTHS[d.month]} {d.year}"
+    alt = (f'Build activity: {st["total"]} commits since January 2026 across {st["repos"]} '
+           f'public repositories, {st["active_days"]} active days, {n} of them in {label}')
+    prose = (f"Most of this work landed in one month: {n} of the {st['total']} commits are "
+             f"{label}. The chart says so plainly rather than implying a long history. The "
+             f"commit counts come from GitHub itself, on default branches only, counted on {long_date}.")
+    s2 = re.sub(r'alt="Build activity:[^"]*"', f'alt="{alt}"', s)
+    s2 = re.sub(r"Most of this work landed in one month:[^\n]*", prose, s2)
+    if s2 != s:
+        open(path, "w").write(s2)
+        print("readme synced:", label, n, "of", st["total"])
+
 def main():
     d = json.load(open(os.path.join(ROOT, "profile.data.json")))
     refresh = "--refresh" in sys.argv
     hero(d); signal(d); stack(d)
-    activity(d, stats(d, refresh=refresh))
+    st = stats(d, refresh=refresh)
+    activity(d, st)
+    sync_readme(st)
     treemap(d)
     print("built:", ", ".join(sorted(os.listdir(os.path.join(ROOT, "assets")))))
 

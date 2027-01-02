@@ -54,9 +54,9 @@ The area of every block is the row count the project itself reports: **523,577 r
 
 ## 05 · Build activity
 
-<img src="assets/activity.svg" alt="Build activity: 658 commits since January 2026 across 15 public repositories, 26 active days, 596 of them in December 2026" width="100%">
+<img src="assets/activity.svg" alt="Build activity: 660 commits since January 2026 across 15 public repositories, 26 active days, 596 of them in December 2026" width="100%">
 
-Most of this work landed in one month: 596 of the 658 commits are December 2026. The chart says so plainly rather than implying a long history. The commit counts come from GitHub itself, on default branches only, counted on 2 January 2027.
+Most of this work landed in one month: 596 of the 660 commits are December 2026. The chart says so plainly rather than implying a long history. The commit counts come from GitHub itself, on default branches only, counted on 2 January 2027.
 
 ## 06 · Questions I get asked
 
