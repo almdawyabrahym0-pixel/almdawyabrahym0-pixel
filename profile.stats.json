@@ -27,7 +27,7 @@
     "2026-12-29": 14,
     "2026-12-30": 73,
     "2026-12-31": 23,
-    "2027-01-02": 18
+    "2027-01-02": 41
   },
   "by_month": {
     "2026-03": 5,
@@ -37,26 +37,26 @@
     "2026-09": 2,
     "2026-11": 1,
     "2026-12": 596,
-    "2027-01": 18
+    "2027-01": 41
   },
   "per_repo": {
-    "AI-tools-market-analysis": 22,
-    "BLaban-BI-Analysis": 16,
-    "Chocolate-Sales-Analysis": 29,
+    "AI-tools-market-analysis": 23,
+    "BLaban-BI-Analysis": 17,
+    "Chocolate-Sales-Analysis": 31,
     "DA.HEMA-INTELLIGENCE": 292,
-    "Data-Analytics-CV": 23,
+    "Data-Analytics-CV": 25,
     "Data-analysis-for-the-BMW-brand": 27,
-    "LinkedIn-data-analysis": 15,
+    "LinkedIn-data-analysis": 16,
     "My-Certificates": 11,
-    "Portfolio": 85,
-    "School-Performance-KPI-Analysis": 24,
+    "Portfolio": 90,
+    "School-Performance-KPI-Analysis": 25,
     "Social-Pulse-Teen-Mental-Health-Analytics": 20,
     "Spotify-application-data-analysis": 32,
-    "almdawyabrahym0-pixel": 38,
+    "almdawyabrahym0-pixel": 47,
     "olist-advanced-analytics": 11,
-    "world-cup-2026-data-analysis": 16
+    "world-cup-2026-data-analysis": 17
   },
   "repos": 15,
   "since": "2026-01-01",
-  "total": 661
+  "total": 684
 }

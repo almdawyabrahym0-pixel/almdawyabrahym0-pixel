@@ -58,5 +58,5 @@
   <text x="620" y="310" class="lbl">data analyst roles, freelance BI work</text>
   <text x="506" y="342" class="mono" fill="#e11d48">REPOS</text>
   <text x="620" y="342" class="lbl">15 public · 11 projects · 10 live dashboards</text>
-  <text x="506" y="398" class="dim">$ git log --oneline | wc -l  →  661 commits</text>
+  <text x="506" y="398" class="dim">$ git log --oneline | wc -l  →  684 commits</text>
 </svg>

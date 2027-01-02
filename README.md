@@ -66,9 +66,9 @@ The area of every block is the row count the project itself reports: **523,577 r
 
 The calendar is drawn from the commits themselves, not scraped from a stats-card service: every square is a day from the GitHub API, and the pale grid is the honest part — this is a year of work concentrated in a few weeks, not a steady green wall.
 
-<img src="assets/activity.svg" alt="Build activity: 661 commits since January 2026 across 15 public repositories, 26 active days, 596 of them in December 2026" width="100%">
+<img src="assets/activity.svg" alt="Build activity: 684 commits since January 2026 across 15 public repositories, 26 active days, 596 of them in December 2026" width="100%">
 
-Most of this work landed in one month: 596 of the 661 commits are December 2026. The chart says so plainly rather than implying a long history. The commit counts come from GitHub itself, on default branches only, counted on 2 January 2027.
+Most of this work landed in one month: 596 of the 684 commits are December 2026. The chart says so plainly rather than implying a long history. The commit counts come from GitHub itself, on default branches only, counted on 2 January 2027.
 
 ## 06 · <code>$ cat faq.txt</code>
 
