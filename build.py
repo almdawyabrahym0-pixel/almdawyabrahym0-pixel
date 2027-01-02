@@ -456,7 +456,7 @@ def portrait(d):
     # 2. local contrast so the face keeps its features
     blur = im.filter(ImageFilter.GaussianBlur(6))
     sharp = Image.new("L", im.size)
-    sharp.putdata([max(0, min(255, int(l + 1.55 * (l - b)))) for l, b in zip(im.getdata(), blur.getdata())])
+    sharp.putdata([max(0, min(255, int(l + 1.72 * (l - b)))) for l, b in zip(im.getdata(), blur.getdata())])
 
     # 3. keep only the subject, then stretch its own range across the ramp
     kept = [s if m > 120 else 0 for s, m in zip(sharp.getdata(), subject.getdata())]
@@ -464,7 +464,7 @@ def portrait(d):
     lo = inside[int(len(inside) * 0.03)] if inside else 0
     hi = inside[int(len(inside) * 0.93)] if inside else 255
     span = max(1, hi - lo)
-    vals = [0 if v == 0 else min(255, int(max(0.0, (v - lo) / span) ** 1.0 * 255)) for v in kept]
+    vals = [0 if v == 0 else min(255, int(max(0.0, (v - lo) / span) ** 0.86 * 255)) for v in kept]
     art = Image.new("L", im.size)
     art.putdata(vals)
 
@@ -493,7 +493,7 @@ def portrait(d):
             spans.append((runv, run))
         line = ""
         for lv, text in spans:
-            op = round(0.22 + 0.78 * lv, 2)
+            op = round(0.30 + 0.70 * lv, 2)
             line += f'<tspan x="{x}" fill-opacity="{op}">{text}</tspan>'
             x += cw * len(text)
         body.append(f'  <text y="{py0 + r*ch}" class="glyph" xml:space="preserve">{line}</text>')
