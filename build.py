@@ -155,7 +155,7 @@ def stats(d, refresh=False):
     if not refresh:
         return {}
     since = "2026-01-01T00:00:00Z"
-    per_repo, days, total, by_month = {}, set(), 0, {}
+    per_repo, days, total, by_month, by_day = {}, set(), 0, {}, {}
     for r in repos:
         page, cnt = 1, 0
         while page <= 4:
@@ -171,6 +171,7 @@ def stats(d, refresh=False):
                 day = c["commit"]["author"]["date"][:10]
                 days.add(day)
                 by_month[day[:7]] = by_month.get(day[:7], 0) + 1
+                by_day[day] = by_day.get(day, 0) + 1
                 cnt += 1
             if len(d2) < 100:
                 break
@@ -179,7 +180,7 @@ def stats(d, refresh=False):
         total += cnt
     out = {"since": "2026-01-01", "total": total, "repos": len(repos),
            "active_days": len(days), "per_repo": per_repo,
-           "by_month": by_month,
+           "by_month": by_month, "by_day": by_day,
            "built_on": datetime.date.today().isoformat()}
     json.dump(out, open(path, "w"), indent=2, sort_keys=True)
     return out
@@ -303,12 +304,126 @@ def sync_readme(st):
         open(path, "w").write(s2)
         print("readme synced:", label, n, "of", st["total"])
 
+
+# ---------------------------------------------------------------- terminal card
+GLYPHS = {
+    "I": ["#####", "..#..", "..#..", "..#..", "#####"],
+    "B": ["####.", "#...#", "####.", "#...#", "####."],
+    "R": ["####.", "#...#", "####.", "#.#..", "#..##"],
+    "A": [".###.", "#...#", "#####", "#...#", "#...#"],
+    "H": ["#...#", "#...#", "#####", "#...#", "#...#"],
+    "M": ["#...#", "##.##", "#.#.#", "#...#", "#...#"],
+}
+
+def block_word(text, x, y, cell=9, gap=1.6, fill=ACC):
+    """Pixel-font wordmark, drawn from a glyph table. Idea from Jenesyx's ASCII identity."""
+    out, cx = [], x
+    for i, ch in enumerate(text):
+        rows = GLYPHS.get(ch)
+        if not rows:
+            continue
+        for r, row in enumerate(rows):
+            for c, bit in enumerate(row):
+                if bit == "#":
+                    out.append(f'<rect x="{cx + c*cell:.1f}" y="{y + r*cell}" width="{cell}" '
+                               f'height="{cell}" fill="{fill}" opacity="1">'
+                               f'<animate attributeName="opacity" from="0.2" to="1" dur="0.4s" '
+                               f'begin="{i*0.09 + (r+c)*0.012:.2f}s" fill="freeze"/></rect>')
+        cx += 5 * cell + gap * cell
+    return "".join(out), cx
+
+def terminal(d, st):
+    """A shell session that carries the facts, neofetch-style."""
+    s = head(1200, 430, "A terminal window: ibrahim@github, whoami --verbose, with a block-letter wordmark and name, role, location, stack, current work and contact")
+    s += f'  <rect x="0.5" y="0.5" width="1199" height="429" rx="12" fill="#0b0f16" stroke="#ffffff18"/>\n'
+    s += f'  <path d="M0.5 34 H1199.5" stroke="#ffffff14"/>\n'
+    for i, col in enumerate(["#f43f5e", "#f59e0b", "#22c55e"]):
+        s += f'  <circle cx="{26 + i*18}" cy="17" r="5" fill="{col}" opacity="0.85"/>\n'
+    s += '  <text x="600" y="21" class="dim" text-anchor="middle">ibrahim@github — ~</text>\n'
+    s += f'  <text x="40" y="66" class="mono" fill="{ACC}">$ whoami --verbose</text>\n'
+    mark, _ = block_word("IBRAHIM", 40, 100, cell=7.4)
+    s += mark + "\n"
+    s += '  <text x="40" y="188" class="dim">// data analyst · Tanta, EG</text>\n'
+    s += f'  <rect x="40" y="204" width="190" height="1" fill="#ffffff14"/>\n'
+    s += '  <text x="40" y="232" class="mono" fill="#94a3b8">$ cat skills.txt</text>\n'
+    s += '  <text x="40" y="256" class="dim">clean → model → measure → ship</text>\n'
+    s += '  <text x="40" y="278" class="dim">Python · SQL Server · Power BI</text>\n'
+    s += '  <text x="40" y="300" class="dim">dbt · DuckDB · Streamlit · Excel</text>\n'
+    s += f'  <rect x="40" y="330" width="9" height="16" fill="{ACC}"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></rect>\n'
+    rows = [("NAME", "Ibrahim Al-Maadawi"),
+            ("ROLE", "Data analyst · business intelligence"),
+            ("LOCATION", "Tanta, Egypt · Arabic and English"),
+            ("STACK", "Python · SQL Server · Power BI · dbt"),
+            ("NOW", "B.Laban BI and DA.HEMA Intelligence"),
+            ("FOCUS", "raw file → star schema → KPI dashboard"),
+            ("OPEN TO", "data analyst roles, freelance BI work"),
+            ("REPOS", f'{st.get("repos", 15)} public · {len(d["projects"])} projects · 10 live dashboards')]
+    s += f'  <path d="M470 92 V370" stroke="#ffffff12"/>\n'
+    for i, (k, v) in enumerate(rows):
+        y = 118 + i * 32
+        s += (f'  <text x="506" y="{y}" class="mono" fill="{ACC}">{k}</text>\n'
+              f'  <text x="620" y="{y}" class="lbl">{v}</text>\n')
+    s += f'  <text x="506" y="398" class="dim">$ git log --oneline | wc -l  →  {fmt(st.get("total", 0))} commits</text>\n'
+    write("terminal-card.svg", s + "</svg>\n")
+
+# ---------------------------------------------------------------- contribution heatmap
+HEAT = ["#171b23", "#4c1520", "#8c1d2f", "#c2283d", "#f43f5e"]
+
+def level(n):
+    if n <= 0:
+        return 0
+    if n <= 2:
+        return 1
+    if n <= 5:
+        return 2
+    if n <= 9:
+        return 3
+    return 4
+
+def heatmap(st):
+    """The calendar drawn from the commits themselves, not scraped from a stats service."""
+    if not st or not st.get("by_day"):
+        print("no per-day counts; skipping contrib-heatmap.svg", file=sys.stderr)
+        return
+    by_day = st["by_day"]
+    today = datetime.date.today()
+    offset = (today.weekday() + 1) % 7          # weeks run Sunday → Saturday
+    start = today - datetime.timedelta(days=52 * 7 + offset)
+    step, cell = 19, 15
+    x0, y0 = 92, 96
+    s = head(1200, 300, f'Contribution calendar: {st["total"]} commits on {st["active_days"]} active days in the last twelve months')
+    s += '  <text x="40" y="38" class="mono">CONTRIBUTIONS · LAST 12 MONTHS · FROM THE GITHUB API</text>\n'
+    cells, labels, seen, last_col = "", "", set(), -9
+    day = start
+    while day <= today:
+        col = (day - start).days // 7
+        row = (day - start).days % 7
+        n = by_day.get(day.isoformat(), 0)
+        cells += (f'<rect x="{x0 + col*step}" y="{y0 + row*step}" width="{cell}" height="{cell}" rx="2" '
+                  f'fill="{HEAT[level(n)]}"><title>{day.isoformat()}: {n} commit{"s" if n != 1 else ""}</title></rect>')
+        if row == 0 and col > 1 and day.month not in seen and col - last_col >= 4:
+            seen.add(day.month); last_col = col
+            labels += f'<text x="{x0 + col*step}" y="{y0 - 10}" class="dim">{day.strftime("%b")}</text>'
+        day += datetime.timedelta(days=1)
+    s += "  " + labels + "\n  " + cells + "\n"
+    for r, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        s += f'  <text x="60" y="{y0 + r*step + 9}" class="dim">{name}</text>\n'
+    lx = x0
+    s += f'  <text x="40" y="270" class="dim">{fmt(st["total"])} commits · {st["active_days"]} active days · default branches only · rebuilt {st["built_on"]}</text>\n'
+    s += f'  <text x="900" y="270" class="dim">less</text>\n'
+    for i, c in enumerate(HEAT):
+        s += f'  <rect x="{946 + i*20}" y="260" width="12" height="12" rx="2" fill="{c}"/>\n'
+    s += '  <text x="1052" y="270" class="dim">more</text>\n'
+    write("contrib-heatmap.svg", s + "</svg>\n")
+
 def main():
     d = json.load(open(os.path.join(ROOT, "profile.data.json")))
     refresh = "--refresh" in sys.argv
     hero(d); signal(d); stack(d)
     st = stats(d, refresh=refresh)
     activity(d, st)
+    terminal(d, st)
+    heatmap(st)
     sync_readme(st)
     treemap(d)
     print("built:", ", ".join(sorted(os.listdir(os.path.join(ROOT, "assets")))))

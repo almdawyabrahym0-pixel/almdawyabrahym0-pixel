@@ -1,5 +1,7 @@
 <div align="center">
 
+<h3><code>ibrahim@github ~ $ cat README.md</code></h3>
+
 <img src="assets/hero.svg" alt="Ibrahim Al-Maadawi, data analyst in Tanta, Egypt: 11 projects, 10 live dashboards, 15 public repositories" width="100%">
 
 # Ibrahim Al-Maadawi
@@ -16,13 +18,15 @@
 
 ---
 
-## 01 · What I do
+## 01 · <code>$ whoami --verbose</code>
+
+<img src="assets/terminal-card.svg" alt="A terminal window: whoami --verbose, a block-letter IBRAHIM wordmark, and name, role, location, stack, current work and contact lines" width="100%">
 
 - **End-to-end analysis.** Raw file in, decision-ready dashboard out: cleaning, modelling, measures, the report on top.
 - **KPI and reporting design.** The metrics a team actually needs, defined once, written down, and tracked the same way every month.
 - **Exploratory analysis.** Cleaning, statistical summaries, and the answer to one specific business question rather than a wall of charts.
 
-## 02 · Selected projects
+## 02 · <code>$ ls projects/</code>
 
 Eleven projects. Ten are live, filterable dashboards; the eleventh is a self-hosted decision platform. Each is built from a dataset or a codebase committed in the repository next to the work, so any number in a dashboard can be traced back to a row.
 
@@ -40,25 +44,29 @@ Eleven projects. Ten are live, filterable dashboards; the eleventh is a self-hos
 | 10 | [Chocolate Sales Analysis](https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis) | Product, market and channel performance across 200,000 chocolate orders | Excel · Power BI · Python | [Open](https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/) |
 | 11 | [FIFA World Cup 2026](https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis) | Goals, defensive activity, discipline and player value across 1,050 matches, as a four-page Power BI report plus a filterable dashboard | Power BI · Python | [Open](https://almdawyabrahym0-pixel.github.io/world-cup-2026-data-analysis/) |
 
-## 03 · Stack, by usage
+## 03 · <code>$ cat stack.json</code>
 
 <img src="assets/stack.svg" alt="Stack by usage: Python in 11 of 11 projects, SQL Server 7, Excel 5, Power BI 4, Streamlit 2, PostgreSQL 1" width="100%">
 
 The bars count **repositories, not a skill score**. A tool that appears twice did real work in two projects; that is the whole claim.
 
-## 04 · The data behind them
+## 04 · <code>$ du -h datasets/</code>
 
 <img src="assets/data-treemap.svg" alt="Ten datasets drawn to scale by record count: 200,000 chocolate orders down to 150 Spotify tracks, 523,577 records in total" width="100%">
 
 The area of every block is the row count the project itself reports: **523,577 records** across ten datasets, from 200,000 chocolate orders down to 150 Spotify tracks. The units differ by dataset, so read the numbers, not the widths alone.
 
-## 05 · Build activity
+## 05 · <code>$ git log --graph</code>
 
-<img src="assets/activity.svg" alt="Build activity: 660 commits since January 2026 across 15 public repositories, 26 active days, 596 of them in December 2026" width="100%">
+<img src="assets/contrib-heatmap.svg" alt="Contribution calendar for the last twelve months, drawn from commit dates" width="100%">
 
-Most of this work landed in one month: 596 of the 660 commits are December 2026. The chart says so plainly rather than implying a long history. The commit counts come from GitHub itself, on default branches only, counted on 2 January 2027.
+The calendar is drawn from the commits themselves, not scraped from a stats-card service: every square is a day from the GitHub API, and the pale grid is the honest part — this is a year of work concentrated in a few weeks, not a steady green wall.
 
-## 06 · Questions I get asked
+<img src="assets/activity.svg" alt="Build activity: 661 commits since January 2026 across 15 public repositories, 26 active days, 596 of them in December 2026" width="100%">
+
+Most of this work landed in one month: 596 of the 661 commits are December 2026. The chart says so plainly rather than implying a long history. The commit counts come from GitHub itself, on default branches only, counted on 2 January 2027.
+
+## 06 · <code>$ cat faq.txt</code>
 
 **What should I open first?**
 [B.Laban](https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis) if you want the full path from raw CSV to a running app, or [Olist](https://github.com/almdawyabrahym0-pixel/olist-advanced-analytics) if you want to see dbt and DuckDB. [DA.HEMA Intelligence](https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE) if you would rather look at a product than a report.
@@ -70,14 +78,14 @@ Every repository ships the data it analyses, next to the code. Some of those dat
 That is the start of every project here: raw data in, a documented cleaning step, then a model. The B.Laban repo keeps a manifest with a SHA-256 for every exported table, so you can check that what you read is what was built.
 
 **How is this page built?**
-`build.py` reads `profile.data.json` and the GitHub API and writes every card as a static SVG. `python3 build.py --refresh` re-pulls the live commit counts and rebuilds the cards, so the numbers cannot drift from the source. Nothing on the page loads from a third-party service.
+`build.py` reads `profile.data.json` and the GitHub API and writes every card as a static SVG — including the terminal panel and the contribution calendar. `python3 build.py --refresh` re-pulls the live commit counts and rebuilds the cards, so the numbers cannot drift from the source. Nothing on the page loads from a third-party service.
 
-## 07 · How to read this page
+## 07 · <code>$ cat HOW-TO-READ.md</code>
 
 - **The numbers come from the repositories**, not from a résumé: row counts, margins and rates are the ones each project's README states and each project's data supports.
 - **All twenty-six links were checked on 2 January 2027** and returned a live page: eleven repositories, ten dashboards, the DA.HEMA demo, the portfolio, the CV, LinkedIn and the certificates repo.
 - **Nothing on this page loads from a third-party service.** Every card is an SVG committed in this repository, so the page renders even when other sites are down.
-- **The cards are generated, not hand-painted.** `build.py` writes them from `profile.data.json` plus the GitHub API, refreshed on 2 January 2027. If a number is wrong, the fix is in the data file, not in the SVG.
+- **The cards are generated, not hand-painted.** `build.py` writes all of them from `profile.data.json` plus the GitHub API: the terminal panel (block letters from a glyph table, facts from the data file) and the contribution calendar (one square per day of real commit dates) included. Refreshed on 2 January 2027. If a number is wrong, the fix is in the data file, not in the SVG.
 - **No vanity metrics.** No follower counts, no "10× faster" claims, no invented percentages. Where a project's data is synthetic, its README says so.
 - **These are student and self-directed projects**, built end to end and documented honestly, including what each one does not prove.
 
