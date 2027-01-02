@@ -48,18 +48,9 @@ The bars count **repositories, not a skill score**. A tool that appears twice di
 
 ## 04 · The data behind them
 
-| Dataset | Size |
-| --- | --- |
-| Chocolate orders | 200,000 orders |
-| LinkedIn job postings | 123,849 postings |
-| Olist marketplace | 99,441 orders · 96,096 customers · 3,095 sellers |
-| B.Laban dessert chain | 80,830 sales lines · 40,000 orders · 30 branches |
-| School assessments | 13,485 records |
-| BMW global sales | 3,072 monthly records |
-| FIFA World Cup | 1,050 matches |
-| Teen mental health | 1,200 respondents |
-| AI tools market | 500 tools |
-| Spotify | top 100 all-time · top 50 Wrapped 2025 |
+<img src="assets/data-treemap.svg" alt="Ten datasets drawn to scale by record count: 200,000 chocolate orders down to 150 Spotify tracks, 523,577 records in total" width="100%">
+
+The area of every block is the row count the project itself reports: **523,577 records** across ten datasets, from 200,000 chocolate orders down to 150 Spotify tracks. The units differ by dataset, so read the numbers, not the widths alone.
 
 ## 05 · Build activity
 
@@ -67,11 +58,26 @@ The bars count **repositories, not a skill score**. A tool that appears twice di
 
 Most of this work landed in one month: 596 of the 658 commits are December 2026. The chart says so plainly rather than implying a long history. The commit counts come from GitHub itself, on default branches only, counted on 2 January 2027.
 
-## 06 · How to read this page
+## 06 · Questions I get asked
+
+**What should I open first?**
+[B.Laban](https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis) if you want the full path from raw CSV to a running app, or [Olist](https://github.com/almdawyabrahym0-pixel/olist-advanced-analytics) if you want to see dbt and DuckDB. [DA.HEMA Intelligence](https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE) if you would rather look at a product than a report.
+
+**Is the data real?**
+Every repository ships the data it analyses, next to the code. Some of those datasets are synthetic, and each README says so and says what that rules out. None of them claim to describe a real company's trading.
+
+**Can you work from a messy file?**
+That is the start of every project here: raw data in, a documented cleaning step, then a model. The B.Laban repo keeps a manifest with a SHA-256 for every exported table, so you can check that what you read is what was built.
+
+**How is this page built?**
+`build.py` reads `profile.data.json` and the GitHub API and writes every card as a static SVG. `python3 build.py --refresh` re-pulls the live commit counts and rebuilds the cards, so the numbers cannot drift from the source. Nothing on the page loads from a third-party service.
+
+## 07 · How to read this page
 
 - **The numbers come from the repositories**, not from a résumé: row counts, margins and rates are the ones each project's README states and each project's data supports.
-- **All thirteen links were checked on 2 January 2027** and returned a live page: ten dashboards, the DA.HEMA demo, the portfolio and the CV.
-- **Nothing on this page loads from a third-party service.** The hero and the three cards are SVG files committed in this repository, so the page renders even when other sites are down.
+- **All twenty-six links were checked on 2 January 2027** and returned a live page: eleven repositories, ten dashboards, the DA.HEMA demo, the portfolio, the CV, LinkedIn and the certificates repo.
+- **Nothing on this page loads from a third-party service.** Every card is an SVG committed in this repository, so the page renders even when other sites are down.
+- **The cards are generated, not hand-painted.** `build.py` writes them from `profile.data.json` plus the GitHub API, refreshed on 2 January 2027. If a number is wrong, the fix is in the data file, not in the SVG.
 - **No vanity metrics.** No follower counts, no "10× faster" claims, no invented percentages. Where a project's data is synthetic, its README says so.
 - **These are student and self-directed projects**, built end to end and documented honestly, including what each one does not prove.
 

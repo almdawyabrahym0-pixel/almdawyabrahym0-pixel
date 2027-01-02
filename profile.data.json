@@ -1,0 +1,28 @@
+{
+  "name": "Ibrahim Al-Maadawi",
+  "handle": "almdawyabrahym0-pixel",
+  "role": "Data analyst · Tanta, EG",
+  "status_line": "open to data analyst roles and freelance BI work",
+  "verified_on": "2 January 2027",
+  "links_verified": 13,
+  "links": [
+    {"label": "Portfolio", "url": "https://almdawyabrahym0-pixel.github.io/Portfolio/"},
+    {"label": "CV", "url": "https://almdawyabrahym0-pixel.github.io/Portfolio/Ibrahim_Al-Maadawi_CV.pdf"},
+    {"label": "DA.HEMA Intelligence", "url": "https://dahema-intelligence-production.up.railway.app/"},
+    {"label": "LinkedIn", "url": "https://linkedin.com/in/ibrahim-al-maadawi-400825404"},
+    {"label": "Email", "url": "mailto:almdawyabrahym0@gmail.com"}
+  ],
+  "projects": [
+    {"name": "DA.HEMA Intelligence", "repo": "DA.HEMA-INTELLIGENCE", "stack": ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL"], "live": "https://dahema-intelligence-production.up.railway.app/", "live_label": "Demo", "unit": "platform", "rows": null},
+    {"name": "B.Laban Business Intelligence", "repo": "BLaban-BI-Analysis", "stack": ["Python", "SQL Server", "Power BI", "Streamlit"], "live": "https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/", "live_label": "Open", "unit": "sales lines", "rows": 80830},
+    {"name": "LinkedIn Job Market Analysis", "repo": "LinkedIn-data-analysis", "stack": ["Python", "SQL Server", "Streamlit"], "live": "https://almdawyabrahym0-pixel.github.io/LinkedIn-data-analysis/", "live_label": "Open", "unit": "postings", "rows": 123849},
+    {"name": "Olist Marketplace Analytics", "repo": "olist-advanced-analytics", "stack": ["Python", "dbt", "DuckDB", "Plotly"], "live": "https://almdawyabrahym0-pixel.github.io/olist-advanced-analytics/", "live_label": "Open", "unit": "orders", "rows": 99441},
+    {"name": "School Performance and KPI Analysis", "repo": "School-Performance-KPI-Analysis", "stack": ["Python", "SQL Server", "Excel"], "live": "https://almdawyabrahym0-pixel.github.io/School-Performance-KPI-Analysis/", "live_label": "Open", "unit": "assessment records", "rows": 13485},
+    {"name": "AI Tools Market Analysis", "repo": "AI-tools-market-analysis", "stack": ["Python", "SQL Server", "Excel"], "live": "https://almdawyabrahym0-pixel.github.io/AI-tools-market-analysis/", "live_label": "Open", "unit": "tools", "rows": 500},
+    {"name": "Global BMW Sales Analysis", "repo": "Data-analysis-for-the-BMW-brand", "stack": ["Python", "SQL Server", "Excel"], "live": "https://almdawyabrahym0-pixel.github.io/Data-analysis-for-the-BMW-brand/", "live_label": "Open", "unit": "monthly records", "rows": 3072},
+    {"name": "Social Pulse: Teen Mental Health", "repo": "Social-Pulse-Teen-Mental-Health-Analytics", "stack": ["Python", "SQL Server", "Power BI"], "live": "https://almdawyabrahym0-pixel.github.io/Social-Pulse-Teen-Mental-Health-Analytics/", "live_label": "Open", "unit": "respondents", "rows": 1200},
+    {"name": "Spotify Listening Analysis", "repo": "Spotify-application-data-analysis", "stack": ["Python", "SQL Server", "Excel"], "live": "https://almdawyabrahym0-pixel.github.io/Spotify-application-data-analysis/", "live_label": "Open", "unit": "tracks", "rows": 150},
+    {"name": "Chocolate Sales Analysis", "repo": "Chocolate-Sales-Analysis", "stack": ["Excel", "Power BI", "Python"], "live": "https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/", "live_label": "Open", "unit": "orders", "rows": 200000},
+    {"name": "FIFA World Cup 2026", "repo": "world-cup-2026-data-analysis", "stack": ["Power BI", "Python"], "live": "https://almdawyabrahym0-pixel.github.io/world-cup-2026-data-analysis/", "live_label": "Open", "unit": "matches", "rows": 1050}
+  ]
+}
