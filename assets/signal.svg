@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-label="Four numbers: 11 projects, 10 live dashboards, 200,000 rows in the largest dataset, 13 links verified">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0d14"/><stop offset="60%" stop-color="#12070d"/><stop offset="100%" stop-color="#170609"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.95"/><stop offset="100%" stop-color="#fb7185" stop-opacity="0.75"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <style>
+      .mono { font: 500 11px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 1.6px; fill: #94a3b8; }
+      .dim { font: 400 11px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.6px; fill: #64748b; }
+      .big { font: 700 34px Inter, Helvetica, Arial, sans-serif; fill: #f8fafc; letter-spacing: -0.8px; }
+      .mid { font: 700 22px Inter, Helvetica, Arial, sans-serif; fill: #f8fafc; letter-spacing: -0.4px; }
+      .lbl { font: 500 13px Inter, Helvetica, Arial, sans-serif; fill: #cbd5e1; }
+      .val { font: 700 12px ui-monospace, Menlo, Consolas, monospace; fill: #f8fafc; }
+    </style>
+  </defs>
+  <rect width="1200" height="250" fill="url(#bg)"/>
+  <rect width="1200" height="250" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="249" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="38" class="mono">THE NUMBERS · CHECKED 2 JANUARY 2027</text>
+  <rect x="40" y="60" width="268" height="150" rx="12" fill="#ffffff06" stroke="#ffffff14"/>
+  <text x="62" y="90" class="mono">PROJECTS</text>
+  <text x="62" y="134" class="big">11</text>
+  <text x="62" y="190" class="dim">ten dashboards, one platform</text>
+  <rect x="332" y="60" width="268" height="150" rx="12" fill="#ffffff06" stroke="#ffffff14"/>
+  <text x="354" y="90" class="mono">LIVE DASHBOARDS</text>
+  <text x="354" y="134" class="big">10</text>
+  <text x="354" y="190" class="dim">each on its own URL</text>
+  <rect x="624" y="60" width="268" height="150" rx="12" fill="#ffffff06" stroke="#ffffff14"/>
+  <text x="646" y="90" class="mono">LARGEST DATASET</text>
+  <text x="646" y="134" class="big">200,000</text>
+  <text x="646" y="190" class="dim">rows · chocolate orders</text>
+  <rect x="916" y="60" width="268" height="150" rx="12" fill="#ffffff06" stroke="#ffffff14"/>
+  <text x="938" y="90" class="mono">LINKS VERIFIED</text>
+  <text x="938" y="134" class="big">13</text>
+  <text x="938" y="190" class="dim">every one returned 200</text>
+</svg>

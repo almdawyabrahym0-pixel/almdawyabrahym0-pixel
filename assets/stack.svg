@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Stack by usage: Python in 11 of 11 projects, SQL Server 7, Excel 5, Power BI 4, Streamlit 2, PostgreSQL 1">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0d14"/><stop offset="60%" stop-color="#12070d"/><stop offset="100%" stop-color="#170609"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.95"/><stop offset="100%" stop-color="#fb7185" stop-opacity="0.75"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <style>
+      .mono { font: 500 11px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 1.6px; fill: #94a3b8; }
+      .dim { font: 400 11px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.6px; fill: #64748b; }
+      .big { font: 700 34px Inter, Helvetica, Arial, sans-serif; fill: #f8fafc; letter-spacing: -0.8px; }
+      .mid { font: 700 22px Inter, Helvetica, Arial, sans-serif; fill: #f8fafc; letter-spacing: -0.4px; }
+      .lbl { font: 500 13px Inter, Helvetica, Arial, sans-serif; fill: #cbd5e1; }
+      .val { font: 700 12px ui-monospace, Menlo, Consolas, monospace; fill: #f8fafc; }
+    </style>
+  </defs>
+  <rect width="1200" height="340" fill="url(#bg)"/>
+  <rect width="1200" height="340" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="339" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="38" class="mono">STACK · HOW MANY OF THE 11 PROJECTS USE IT</text>
+  <text x="40" y="88" class="lbl">Python</text>
+  <rect x="200" y="76" width="290.0" height="14" rx="3" fill="url(#bar)"/>
+  <text x="500.0" y="88" class="val">11 / 11</text>
+  <text x="640" y="88" class="dim">cleaning, ETL, the analysis itself</text>
+  <text x="40" y="128" class="lbl">SQL Server</text>
+  <rect x="200" y="116" width="184.5" height="14" rx="3" fill="url(#bar)"/>
+  <text x="394.5" y="128" class="val">7 / 11</text>
+  <text x="640" y="128" class="dim">staging, star schemas, views, RLS</text>
+  <text x="40" y="168" class="lbl">Excel</text>
+  <rect x="200" y="156" width="131.8" height="14" rx="3" fill="url(#bar)"/>
+  <text x="341.8" y="168" class="val">5 / 11</text>
+  <text x="640" y="168" class="dim">source review, deliverable workbook</text>
+  <text x="40" y="208" class="lbl">Power BI</text>
+  <rect x="200" y="196" width="105.5" height="14" rx="3" fill="url(#bar)"/>
+  <text x="315.5" y="208" class="val">4 / 11</text>
+  <text x="640" y="208" class="dim">PBIP reports, DAX, page navigation</text>
+  <text x="40" y="248" class="lbl">Streamlit</text>
+  <rect x="200" y="236" width="52.7" height="14" rx="3" fill="url(#bar)"/>
+  <text x="262.7" y="248" class="val">2 / 11</text>
+  <text x="640" y="248" class="dim">the filterable web dashboard</text>
+  <text x="40" y="288" class="lbl">PostgreSQL</text>
+  <rect x="200" y="276" width="26.4" height="14" rx="3" fill="url(#bar)"/>
+  <text x="236.4" y="288" class="val">1 / 11</text>
+  <text x="640" y="288" class="dim">DA.HEMA Intelligence database</text>
+  <text x="40" y="322" class="dim">counts of repositories, not a skill score · alongside them pandas, dbt, DuckDB, Plotly, FastAPI, SQLAlchemy, Jupyter, Git</text>
+</svg>

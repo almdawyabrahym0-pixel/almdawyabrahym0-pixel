@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Build activity: 658 commits since January 2026 across 15 public repositories">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0d14"/><stop offset="60%" stop-color="#12070d"/><stop offset="100%" stop-color="#170609"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.95"/><stop offset="100%" stop-color="#fb7185" stop-opacity="0.75"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <style>
+      .mono { font: 500 11px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 1.6px; fill: #94a3b8; }
+      .dim { font: 400 11px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.6px; fill: #64748b; }
+      .big { font: 700 34px Inter, Helvetica, Arial, sans-serif; fill: #f8fafc; letter-spacing: -0.8px; }
+      .mid { font: 700 22px Inter, Helvetica, Arial, sans-serif; fill: #f8fafc; letter-spacing: -0.4px; }
+      .lbl { font: 500 13px Inter, Helvetica, Arial, sans-serif; fill: #cbd5e1; }
+      .val { font: 700 12px ui-monospace, Menlo, Consolas, monospace; fill: #f8fafc; }
+    </style>
+  </defs>
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <rect width="1200" height="360" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="359" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="40" y="38" class="mono">BUILD ACTIVITY · COMMITS SINCE 1 JANUARY 2026</text>
+  <text x="40" y="70" class="mono">COMMITS</text>
+  <text x="40" y="102" class="mid">658</text>
+  <text x="332" y="70" class="mono">REPOSITORIES</text>
+  <text x="332" y="102" class="mid">15</text>
+  <text x="624" y="70" class="mono">ACTIVE DAYS</text>
+  <text x="624" y="102" class="mid">26</text>
+  <text x="916" y="70" class="mono">BUSIEST MONTH</text>
+  <text x="916" y="102" class="mid">Dec · 596</text>
+  <line x1="40" y1="122" x2="1160" y2="122" stroke="#ffffff14"/>
+  <text x="40" y="156" class="lbl">DA.HEMA-INTELLIGENCE</text>
+  <rect x="330" y="145" width="770.0" height="12" rx="3" fill="url(#bar)"/>
+  <text x="1108.0" y="156" class="val">292</text>
+  <text x="40" y="180" class="lbl">Portfolio</text>
+  <rect x="330" y="169" width="224.1" height="12" rx="3" fill="url(#bar)"/>
+  <text x="562.1" y="180" class="val">85</text>
+  <text x="40" y="204" class="lbl">almdawyabrahym0-pixel</text>
+  <rect x="330" y="193" width="92.3" height="12" rx="3" fill="url(#bar)"/>
+  <text x="430.3" y="204" class="val">35</text>
+  <text x="40" y="228" class="lbl">Spotify-application-data-analysis</text>
+  <rect x="330" y="217" width="84.4" height="12" rx="3" fill="url(#bar)"/>
+  <text x="422.4" y="228" class="val">32</text>
+  <text x="40" y="252" class="lbl">Chocolate-Sales-Analysis</text>
+  <rect x="330" y="241" width="76.5" height="12" rx="3" fill="url(#bar)"/>
+  <text x="414.5" y="252" class="val">29</text>
+  <text x="40" y="276" class="lbl">Data-analysis-for-the-BMW-brand</text>
+  <rect x="330" y="265" width="71.2" height="12" rx="3" fill="url(#bar)"/>
+  <text x="409.2" y="276" class="val">27</text>
+  <text x="40" y="300" class="lbl">School-Performance-KPI-Analysis</text>
+  <rect x="330" y="289" width="63.3" height="12" rx="3" fill="url(#bar)"/>
+  <text x="401.3" y="300" class="val">24</text>
+  <text x="40" y="324" class="lbl">Data-Analytics-CV</text>
+  <rect x="330" y="313" width="60.7" height="12" rx="3" fill="url(#bar)"/>
+  <text x="398.7" y="324" class="val">23</text>
+  <text x="40" y="346" class="dim">default branch only · the other seven hold 111 between them</text>
+</svg>
