@@ -446,24 +446,29 @@ def portrait(d):
         if flat.getpixel(xy) == 255:
             ImageDraw.floodfill(flat, xy, 128, thresh=0)
     subject = flat.point(lambda p: 0 if p == 128 else 255)
-    subject = subject.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.6))
+    subject = subject.filter(ImageFilter.MaxFilter(5))
+    # keep only the largest island: the head and shoulders, not the wall or the sign behind him
+    islands = subject.copy()
+    ImageDraw.floodfill(islands, (w // 2, int(h * 0.42)), 200, thresh=0)
+    subject = islands.point(lambda p: 255 if p == 200 else 0)
+    subject = subject.filter(ImageFilter.GaussianBlur(1.6))
 
     # 2. local contrast so the face keeps its features
     blur = im.filter(ImageFilter.GaussianBlur(6))
     sharp = Image.new("L", im.size)
-    sharp.putdata([max(0, min(255, int(l + 1.35 * (l - b)))) for l, b in zip(im.getdata(), blur.getdata())])
+    sharp.putdata([max(0, min(255, int(l + 1.55 * (l - b)))) for l, b in zip(im.getdata(), blur.getdata())])
 
     # 3. keep only the subject, then stretch its own range across the ramp
     kept = [s if m > 120 else 0 for s, m in zip(sharp.getdata(), subject.getdata())]
     inside = sorted(v for v, m in zip(kept, subject.getdata()) if m > 180 and v > 0)
-    lo = inside[int(len(inside) * 0.06)] if inside else 0
-    hi = inside[int(len(inside) * 0.96)] if inside else 255
+    lo = inside[int(len(inside) * 0.03)] if inside else 0
+    hi = inside[int(len(inside) * 0.93)] if inside else 255
     span = max(1, hi - lo)
-    vals = [0 if v == 0 else min(255, int((v - lo) / span * 255)) for v in kept]
+    vals = [0 if v == 0 else min(255, int(max(0.0, (v - lo) / span) ** 1.0 * 255)) for v in kept]
     art = Image.new("L", im.size)
     art.putdata(vals)
 
-    cols = 78
+    cols = 86
     rows = max(8, round(cols * (h / w) * (10 / 12)))
     art = art.filter(ImageFilter.MedianFilter(3))
     small = art.resize((cols, rows), Image.LANCZOS)
