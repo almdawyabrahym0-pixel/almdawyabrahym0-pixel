@@ -431,11 +431,11 @@ def portrait(d):
     try:
         from PIL import Image, ImageFilter, ImageDraw
     except Exception:
-        print("pillow missing; skipping portrait.svg", file=sys.stderr)
+        print("pillow missing; skipping portrait-2.svg", file=sys.stderr)
         return
     src = os.environ.get("P_SRC") or os.path.join(ROOT, "assets", "source-portrait.jpg")
     if not os.path.exists(src):
-        print("no source-portrait.jpg; skipping portrait.svg", file=sys.stderr)
+        print("no source-portrait.jpg; skipping portrait-2.svg", file=sys.stderr)
         return
     im = Image.open(src).convert("L")
     w, h = im.size
@@ -537,7 +537,7 @@ def portrait(d):
         y += 20
     s += f'  <text x="{rx}" y="{h2-46}" class="dim">no photo editor · no hosted</text>\n'
     s += f'  <text x="{rx}" y="{h2-28}" class="dim">service · rebuilt by build.py</text>\n'
-    write(os.environ.get("P_OUT", "portrait.svg"), s + "</svg>\n")
+    write(os.environ.get("P_OUT", "portrait-2.svg"), s + "</svg>\n")
 
 def main():
     d = json.load(open(os.path.join(ROOT, "profile.data.json")))
