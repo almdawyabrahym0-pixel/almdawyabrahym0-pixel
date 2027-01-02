@@ -433,20 +433,38 @@ def portrait(d):
     except Exception:
         print("pillow missing; skipping portrait.svg", file=sys.stderr)
         return
-    src = os.path.join(ROOT, "assets", "source-portrait.jpg")
+    src = os.environ.get("P_SRC") or os.path.join(ROOT, "assets", "source-portrait.jpg")
     if not os.path.exists(src):
         print("no source-portrait.jpg; skipping portrait.svg", file=sys.stderr)
         return
     im = Image.open(src).convert("L")
     w, h = im.size
 
-    # 1. flood the bright background out from every corner
-    flat = im.point(lambda p: 255 if p > 205 else 0)
-    for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
-        if flat.getpixel(xy) == 255:
-            ImageDraw.floodfill(flat, xy, 128, thresh=0)
-    subject = flat.point(lambda p: 0 if p == 128 else 255)
-    subject = subject.filter(ImageFilter.MaxFilter(5))
+    # 1. isolate the subject. Bright backgrounds are flooded out from the corners;
+    #    a dark background is cut by luminance instead, because there is nothing bright to flood.
+    corners = sorted(im.getpixel(xy) for xy in ((2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3)))
+    dark_bg = corners[1] < 90
+    THRESH = int(os.environ.get("P_THRESH", "55"))
+    GAIN = float(os.environ.get("P_GAIN", "1.70"))
+    GAMMA = float(os.environ.get("P_GAMMA", "0.80"))
+    FLOOR = float(os.environ.get("P_FLOOR", "0.30"))
+    if dark_bg:
+        subject = im.point(lambda p: 255 if p > THRESH else 0)
+        subject = subject.filter(ImageFilter.MaxFilter(5))
+        # fill the holes enclosed by the silhouette so the figure stays solid
+        bg = subject.point(lambda p: 255 if p == 0 else 0)
+        for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+            if bg.getpixel(xy) == 255:
+                ImageDraw.floodfill(bg, xy, 128, thresh=0)
+        holes = bg.point(lambda p: 255 if p == 255 else 0)
+        subject = Image.composite(Image.new("L", im.size, 255), subject, holes)
+    else:
+        flat = im.point(lambda p: 255 if p > 205 else 0)
+        for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+            if flat.getpixel(xy) == 255:
+                ImageDraw.floodfill(flat, xy, 128, thresh=0)
+        subject = flat.point(lambda p: 0 if p == 128 else 255)
+        subject = subject.filter(ImageFilter.MaxFilter(5))
     # keep only the largest island: the head and shoulders, not the wall or the sign behind him
     islands = subject.copy()
     ImageDraw.floodfill(islands, (w // 2, int(h * 0.42)), 200, thresh=0)
@@ -456,7 +474,7 @@ def portrait(d):
     # 2. local contrast so the face keeps its features
     blur = im.filter(ImageFilter.GaussianBlur(6))
     sharp = Image.new("L", im.size)
-    sharp.putdata([max(0, min(255, int(l + 1.72 * (l - b)))) for l, b in zip(im.getdata(), blur.getdata())])
+    sharp.putdata([max(0, min(255, int(l + GAIN * (l - b)))) for l, b in zip(im.getdata(), blur.getdata())])
 
     # 3. keep only the subject, then stretch its own range across the ramp
     kept = [s if m > 120 else 0 for s, m in zip(sharp.getdata(), subject.getdata())]
@@ -464,11 +482,11 @@ def portrait(d):
     lo = inside[int(len(inside) * 0.03)] if inside else 0
     hi = inside[int(len(inside) * 0.93)] if inside else 255
     span = max(1, hi - lo)
-    vals = [0 if v == 0 else min(255, int(max(0.0, (v - lo) / span) ** 0.86 * 255)) for v in kept]
+    vals = [0 if v == 0 else min(255, int(max(0.0, (v - lo) / span) ** GAMMA * 255)) for v in kept]
     art = Image.new("L", im.size)
     art.putdata(vals)
 
-    cols = 86
+    cols = int(os.environ.get("P_COLS", "86"))
     rows = max(8, round(cols * (h / w) * (10 / 12)))
     art = art.filter(ImageFilter.MedianFilter(3))
     small = art.resize((cols, rows), Image.LANCZOS)
@@ -493,7 +511,7 @@ def portrait(d):
             spans.append((runv, run))
         line = ""
         for lv, text in spans:
-            op = round(0.30 + 0.70 * lv, 2)
+            op = round(FLOOR + (1 - FLOOR) * lv, 2)
             line += f'<tspan x="{x}" fill-opacity="{op}">{text}</tspan>'
             x += cw * len(text)
         body.append(f'  <text y="{py0 + r*ch}" class="glyph" xml:space="preserve">{line}</text>')
@@ -519,7 +537,7 @@ def portrait(d):
         y += 20
     s += f'  <text x="{rx}" y="{h2-46}" class="dim">no photo editor · no hosted</text>\n'
     s += f'  <text x="{rx}" y="{h2-28}" class="dim">service · rebuilt by build.py</text>\n'
-    write("portrait.svg", s + "</svg>\n")
+    write(os.environ.get("P_OUT", "portrait.svg"), s + "</svg>\n")
 
 def main():
     d = json.load(open(os.path.join(ROOT, "profile.data.json")))
