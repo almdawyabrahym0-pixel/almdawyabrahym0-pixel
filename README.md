@@ -22,7 +22,7 @@
 
 <img src="assets/portrait.svg" alt="ASCII portrait of Ibrahim Al-Maadawi: the face drawn in characters, from a photograph" width="100%">
 
-The face is characters, not a photo: `build.py` reads `assets/source-portrait.jpg`, floods out the wall, and writes `assets/portrait.svg`. No photo editor, no hosted service, and the ramp is in the script if you want to change how it looks.
+The face is characters, not a photo: `build.py` reads `assets/source-portrait.jpg`, cuts the background out (flooded from the corners when it is bright, by luminance when it is dark), and writes `assets/portrait.svg`. No photo editor, no hosted service, and the ramp is in the script if you want to change how it looks.
 
 <img src="assets/terminal-card.svg" alt="A terminal window: whoami --verbose, a block-letter IBRAHIM wordmark, and name, role, location, stack, current work and contact lines" width="100%">
 
