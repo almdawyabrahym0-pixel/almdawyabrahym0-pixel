@@ -20,6 +20,10 @@
 
 ## 01 · <code>$ whoami --verbose</code>
 
+<img src="assets/portrait.svg" alt="ASCII portrait of Ibrahim Al-Maadawi: the face drawn in characters, from a photograph" width="100%">
+
+The face is characters, not a photo: `build.py` reads `assets/source-portrait.jpg`, floods out the wall, and writes `assets/portrait.svg`. No photo editor, no hosted service, and the ramp is in the script if you want to change how it looks.
+
 <img src="assets/terminal-card.svg" alt="A terminal window: whoami --verbose, a block-letter IBRAHIM wordmark, and name, role, location, stack, current work and contact lines" width="100%">
 
 - **End-to-end analysis.** Raw file in, decision-ready dashboard out: cleaning, modelling, measures, the report on top.
@@ -78,14 +82,14 @@ Every repository ships the data it analyses, next to the code. Some of those dat
 That is the start of every project here: raw data in, a documented cleaning step, then a model. The B.Laban repo keeps a manifest with a SHA-256 for every exported table, so you can check that what you read is what was built.
 
 **How is this page built?**
-`build.py` reads `profile.data.json` and the GitHub API and writes every card as a static SVG — including the terminal panel and the contribution calendar. `python3 build.py --refresh` re-pulls the live commit counts and rebuilds the cards, so the numbers cannot drift from the source. Nothing on the page loads from a third-party service.
+`build.py` reads `profile.data.json`, the GitHub API and one photograph, and writes every card as a static SVG — including the terminal panel, the contribution calendar and the ASCII portrait. `python3 build.py --refresh` re-pulls the live commit counts and rebuilds the cards, so the numbers cannot drift from the source. Nothing on the page loads from a third-party service.
 
 ## 07 · <code>$ cat HOW-TO-READ.md</code>
 
 - **The numbers come from the repositories**, not from a résumé: row counts, margins and rates are the ones each project's README states and each project's data supports.
 - **All twenty-six links were checked on 2 January 2027** and returned a live page: eleven repositories, ten dashboards, the DA.HEMA demo, the portfolio, the CV, LinkedIn and the certificates repo.
 - **Nothing on this page loads from a third-party service.** Every card is an SVG committed in this repository, so the page renders even when other sites are down.
-- **The cards are generated, not hand-painted.** `build.py` writes all of them from `profile.data.json` plus the GitHub API: the terminal panel (block letters from a glyph table, facts from the data file) and the contribution calendar (one square per day of real commit dates) included. Refreshed on 2 January 2027. If a number is wrong, the fix is in the data file, not in the SVG.
+- **The cards are generated, not hand-painted.** `build.py` writes all of them from `profile.data.json` plus the GitHub API: the terminal panel (block letters from a glyph table, facts from the data file), the contribution calendar (one square per day of real commit dates) and the ASCII portrait (characters from a photograph) included. Refreshed on 2 January 2027. If a number is wrong, the fix is in the data file, not in the SVG.
 - **No vanity metrics.** No follower counts, no "10× faster" claims, no invented percentages. Where a project's data is synthetic, its README says so.
 - **These are student and self-directed projects**, built end to end and documented honestly, including what each one does not prove.
 

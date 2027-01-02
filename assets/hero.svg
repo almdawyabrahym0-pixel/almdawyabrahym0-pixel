@@ -20,6 +20,7 @@
       .lbl { font: 500 13px Inter, Helvetica, Arial, sans-serif; fill: #cbd5e1; }
       .val { font: 700 12px ui-monospace, Menlo, Consolas, monospace; fill: #f8fafc; }
       .cell { font: 700 13px ui-monospace, Menlo, Consolas, monospace; fill: #ffffff; fill-opacity: 0.92; }
+      .glyph { font: 700 11px ui-monospace, Menlo, Consolas, monospace; fill: #e11d48; }
     </style>
   </defs>
   <rect width="1200" height="380" fill="url(#bg)"/>

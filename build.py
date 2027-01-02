@@ -37,6 +37,7 @@ HEAD = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{
       .lbl {{ font: 500 13px Inter, Helvetica, Arial, sans-serif; fill: #cbd5e1; }}
       .val {{ font: 700 12px ui-monospace, Menlo, Consolas, monospace; fill: {fg}; }}
       .cell {{ font: 700 13px ui-monospace, Menlo, Consolas, monospace; fill: #ffffff; fill-opacity: 0.92; }}
+      .glyph {{ font: 700 11px ui-monospace, Menlo, Consolas, monospace; fill: {acc}; }}
     </style>
   </defs>
   <rect width="{w}" height="{h}" fill="url(#bg)"/>
@@ -416,6 +417,104 @@ def heatmap(st):
     s += '  <text x="1052" y="270" class="dim">more</text>\n'
     write("contrib-heatmap.svg", s + "</svg>\n")
 
+# ---------------------------------------------------------------- ascii portrait
+RAMP = " .:-=+*#%@"
+
+def portrait(d):
+    """The portrait, drawn from a photo committed next to the code.
+
+    Idea from Jenesyx's identity.svg: the face is characters, not an image file,
+    and a script in the repo makes it. The wall behind him is flooded out first so
+    only the subject carries glyphs, and a local-contrast pass keeps the glasses,
+    moustache and jaw readable instead of one flat blob.
+    """
+    try:
+        from PIL import Image, ImageFilter, ImageDraw
+    except Exception:
+        print("pillow missing; skipping portrait.svg", file=sys.stderr)
+        return
+    src = os.path.join(ROOT, "assets", "source-portrait.jpg")
+    if not os.path.exists(src):
+        print("no source-portrait.jpg; skipping portrait.svg", file=sys.stderr)
+        return
+    im = Image.open(src).convert("L")
+    w, h = im.size
+
+    # 1. flood the bright background out from every corner
+    flat = im.point(lambda p: 255 if p > 205 else 0)
+    for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        if flat.getpixel(xy) == 255:
+            ImageDraw.floodfill(flat, xy, 128, thresh=0)
+    subject = flat.point(lambda p: 0 if p == 128 else 255)
+    subject = subject.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.6))
+
+    # 2. local contrast so the face keeps its features
+    blur = im.filter(ImageFilter.GaussianBlur(6))
+    sharp = Image.new("L", im.size)
+    sharp.putdata([max(0, min(255, int(l + 1.35 * (l - b)))) for l, b in zip(im.getdata(), blur.getdata())])
+
+    # 3. keep only the subject, then stretch its own range across the ramp
+    kept = [s if m > 120 else 0 for s, m in zip(sharp.getdata(), subject.getdata())]
+    inside = sorted(v for v, m in zip(kept, subject.getdata()) if m > 180 and v > 0)
+    lo = inside[int(len(inside) * 0.06)] if inside else 0
+    hi = inside[int(len(inside) * 0.96)] if inside else 255
+    span = max(1, hi - lo)
+    vals = [0 if v == 0 else min(255, int((v - lo) / span * 255)) for v in kept]
+    art = Image.new("L", im.size)
+    art.putdata(vals)
+
+    cols = 78
+    rows = max(8, round(cols * (h / w) * (10 / 12)))
+    small = art.resize((cols, rows), Image.LANCZOS)
+    px = list(small.getdata())
+
+    cw, ch, size = 10, 12, 11
+    px0, py0 = 44, 96
+    body = []
+    for r in range(rows):
+        spans, run, runv, x = [], "", None, px0
+        for c in range(cols):
+            v = px[r * cols + c] / 255.0
+            glyph = RAMP[min(len(RAMP) - 1, int(v * len(RAMP)))]
+            level = round(v * 8) / 8
+            if level == runv:
+                run += glyph
+            else:
+                if run:
+                    spans.append((runv, run))
+                run, runv = glyph, level
+        if run:
+            spans.append((runv, run))
+        line = ""
+        for lv, text in spans:
+            op = round(0.16 + 0.84 * lv, 2)
+            line += f'<tspan x="{x}" fill-opacity="{op}">{text}</tspan>'
+            x += cw * len(text)
+        body.append(f'  <text y="{py0 + r*ch}" class="glyph" xml:space="preserve">{line}</text>')
+
+    w2, h2 = 1200, py0 + rows * ch + 56
+    s = head(w2, h2, "ASCII portrait of Ibrahim Al-Maadawi, drawn from a photograph by build.py")
+    s += f'  <text x="44" y="44" class="mono" fill="{ACC}">PORTRAIT.ASCII / @ALMDAWYABRAHYM0-PIXEL</text>\n'
+    s += f'  <text x="44" y="66" class="dim">$ whoami --ascii   ·   {cols} x {rows} characters from assets/source-portrait.jpg</text>\n'
+    s += f'  <rect x="30" y="80" width="{cw*cols+28}" height="{rows*ch+22}" rx="6" fill="#00000033" stroke="#ffffff10"/>\n'
+    s += "".join(body) + "\n"
+    rx = cw * cols + 92
+    s += f'  <path d="M{rx-26} 96 V{h2-56}" stroke="#ffffff12"/>\n'
+    y = 118
+    for k, vals in [("NAME", ["Ibrahim Al-Maadawi"]),
+                    ("ROLE", ["Data analyst", "business intelligence"]),
+                    ("BASED", ["Tanta, Egypt"]),
+                    ("MADE", ["one photo, a density ramp,", "and this script"])]:
+        s += f'  <text x="{rx}" y="{y}" class="mono" fill="{ACC}">{k}</text>\n'
+        y += 24
+        for v in vals:
+            s += f'  <text x="{rx}" y="{y}" class="lbl">{v}</text>\n'
+            y += 20
+        y += 20
+    s += f'  <text x="{rx}" y="{h2-46}" class="dim">no photo editor · no hosted</text>\n'
+    s += f'  <text x="{rx}" y="{h2-28}" class="dim">service · rebuilt by build.py</text>\n'
+    write("portrait.svg", s + "</svg>\n")
+
 def main():
     d = json.load(open(os.path.join(ROOT, "profile.data.json")))
     refresh = "--refresh" in sys.argv
@@ -426,6 +525,7 @@ def main():
     heatmap(st)
     sync_readme(st)
     treemap(d)
+    portrait(d)
     print("built:", ", ".join(sorted(os.listdir(os.path.join(ROOT, "assets")))))
 
 if __name__ == "__main__":
