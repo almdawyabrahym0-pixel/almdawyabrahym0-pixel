@@ -76,7 +76,7 @@ Most of this work landed in one month: 596 of the 661 commits are December 2026.
 [B.Laban](https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis) if you want the full path from raw CSV to a running app, or [Olist](https://github.com/almdawyabrahym0-pixel/olist-advanced-analytics) if you want to see dbt and DuckDB. [DA.HEMA Intelligence](https://github.com/almdawyabrahym0-pixel/DA.HEMA-INTELLIGENCE) if you would rather look at a product than a report.
 
 **Is the data real?**
-Every repository ships the data it analyses, next to the code. Some of those datasets are synthetic, and each README says so and says what that rules out. None of them claim to describe a real company's trading.
+Every repository ships the data it analyses, or a sample of it, next to the code, with one exception: the Olist repo ships the ingestion script and the dbt project but not the nine Kaggle CSVs, which come from the source its README names. Some of those datasets are synthetic, and each README says so and says what that rules out. None of them claim to describe a real company's trading.
 
 **Can you work from a messy file?**
 That is the start of every project here: raw data in, a documented cleaning step, then a model. The B.Laban repo keeps a manifest with a SHA-256 for every exported table, so you can check that what you read is what was built.
